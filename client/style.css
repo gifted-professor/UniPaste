@@ -1,0 +1,206 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f5f7fc;
+  --surface: #fff;
+  --ink: #162038;
+  --muted: #58657d;
+  --line: #e3e8f3;
+  --blue: #225ceb;
+  --focus: rgba(51, 108, 238, .22);
+  --soft: #eff4fe;
+  --green: #178054;
+  --red: #b83342;
+  --shadow: 0 8px 32px #3b57880a, 0 1px 3px #29375708;
+  -webkit-text-size-adjust: 100%;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #11141c;
+    --surface: #1c2230;
+    --ink: #f3f6ff;
+    --muted: #a5b2cc;
+    --line: #303a51;
+    --soft: #242e47;
+    --blue: #8aafff;
+    --focus: #639bff52;
+    --green: #6cdaaf;
+    --red: #ff8995;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  max-width: 536px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+h1, h2, p, figure { margin: 0 }
+h1 { font-size: 26px; letter-spacing: -.02em; line-height: 1.35; font-weight: 680 }
+h2 { font-size: 17px; font-weight: 620 }
+p { color: var(--muted); font-size: 15px; margin: 9px 0 20px; line-height: 1.65 }
+header, .brand, .row, footer, button, label, #status { display: flex; align-items: center; gap: 8px }
+header, .row, label { justify-content: space-between }
+header { min-height: 44px; margin-bottom: clamp(12px, 4vh, 40px) }
+.brand { font-size: 21px; letter-spacing: -.035em; font-weight: 700 }
+#state, #status { line-height: 1.5; font-size: 14px; color: var(--muted) }
+#status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green) }
+.offline #status::before { background: var(--muted) }
+#settings { padding-inline: 8px 0; gap: 4px; color: var(--muted) }
+#settings svg { width: 16px }
+#settings[aria-expanded="true"] svg { transform: rotate(180deg) }
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 13px;
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+button {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 580;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button svg, footer svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+button:disabled { cursor: default; opacity: .44 }
+button:active:not(:disabled) { opacity: .74 }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+.primary { background: #2c62eb; color: #fff }
+.secondary, .danger { background: var(--soft); color: var(--blue) }
+.danger { color: var(--red) }
+.subtle { color: var(--blue); gap: 5px; padding: 0 6px; font-size: 15px; font-weight: 500 }
+.card {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+#onboarding { text-align: center; padding: 26px 22px 22px }
+.devices { display: block; width: 51%; max-width: 192px; margin: 0 auto 22px }
+label { font-size: 14px; font-weight: 550 }
+label span { color: var(--muted); font-size: 13px; font-weight: 400 }
+input {
+  margin: 8px 0 4px;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 12px 14px;
+  outline: 0;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .78 }
+input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--focus) }
+#code {
+  font: 590 clamp(22px, 6vw, 28px)/1.2 ui-monospace, Menlo, monospace;
+  letter-spacing: .32em;
+  padding: 13px 0 13px .32em;
+  text-align: center;
+}
+#code::placeholder { opacity: .4 }
+#connect { width: 100%; margin-top: 14px; min-height: 50px }
+#receive {
+  width: 100%;
+  margin: 18px 0;
+  min-height: 100px;
+  border-radius: 21px;
+  background: linear-gradient(120deg, #2777f4, #3056de);
+  box-shadow: 0 6px 18px #225ceb22;
+  gap: 14px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 16px 18px;
+  font-size: 18px;
+}
+#receive svg:first-child {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border-radius: 15px;
+  background: #ffffff26;
+}
+#receive small { display: block; font-size: 13px; font-weight: 400; margin-top: 3px; color: #eff5ff }
+#receive svg:last-child { margin-left: auto }
+.composer { padding: 10px 18px 14px }
+.composer > .row { min-height: 44px }
+#clear { padding: 0 0 0 10px; font-size: 14px }
+textarea {
+  display: block;
+  width: 100%;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  padding: 8px 0;
+  border-radius: 4px;
+}
+#draft { min-height: 138px }
+#incomingText { padding: 10px; background: var(--paper) }
+.composer:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px var(--focus) }
+.controls { padding-top: 12px; border-top: 1px solid var(--line); gap: 10px }
+#paste { padding-left: 0 }
+#send { margin-left: auto; gap: 4px }
+img { display: block; width: auto; height: auto; max-width: 100%; max-height: 25vh; object-fit: contain; margin: 0 auto; border-radius: 9px }
+figcaption { color: var(--muted); padding: 6px 0; font-size: 13px; text-align: center }
+#fallback .row { margin-top: 15px }
+#message {
+  margin: 16px 0 0;
+  padding: 11px 14px;
+  text-align: center;
+  border-radius: 14px;
+  font-size: 14px;
+  color: var(--blue);
+  background: var(--soft);
+}
+#message[data-type="error"] { color: var(--red); background: var(--surface) }
+#message[data-type="done"] { color: var(--green); background: var(--surface) }
+footer { justify-content: center; font-size: 13px; color: var(--muted); margin-top: 24px; gap: 5px }
+footer svg { width: 15px; height: 15px }
+@media (min-width: 640px) and (min-height: 680px) {
+  body { padding-top: clamp(48px, 9vh, 112px) }
+  #onboarding { padding: 34px 44px 36px }
+  .composer { padding: 18px 24px 20px }
+  #draft { min-height: 180px }
+}
+@media (max-height: 670px) {
+  header { margin-bottom: 10px }
+  .devices { width: 130px; margin-bottom: 10px }
+  #onboarding { padding-top: 16px }
+  #draft { min-height: 106px; height: 106px }
+  #receive { min-height: 82px; margin: 12px 0 }
+  footer { margin-top: 14px }
+}
+@media (max-width: 360px) {
+  body { padding-inline: 12px }
+  #receive { padding: 14px; gap: 9px }
+  #receive small { font-size: 12px }
+  #receive svg:first-child { width: 38px; height: 38px; padding: 8px }
+  #send { padding-inline: 10px }
+  .controls { gap: 4px }
+}

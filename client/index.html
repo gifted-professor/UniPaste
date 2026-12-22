@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme:light)">
+  <meta name="theme-color" content="#11141c" media="(prefers-color-scheme:dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="UniPaste">
+  <meta name="referrer" content="no-referrer">
+  <title>UniPaste · 跨设备剪贴板</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <defs><linearGradient id="blue" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#55a8ff"/><stop offset="1" stop-color="#2857eb"/>
+        </linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#blue)"/>
+        <rect x="8" y="8" width="16" height="21" rx="5" fill="#fff" opacity=".48"/>
+        <rect x="16" y="12" width="16" height="21" rx="5" fill="#fff"/>
+        <path d="M20.5 19v5a3.5 3.5 0 0 0 7 0v-5" stroke="#376ef3" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      UniPaste
+    </div>
+    <span id="state">未配对</span>
+    <button id="settings" class="subtle" type="button" aria-expanded="false" aria-controls="manage" hidden>
+      <span id="status">已配对</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </header>
+  <main>
+    <noscript>请开启 JavaScript 后使用 UniPaste。</noscript>
+    <section id="manage" class="card" hidden>
+      <h2>这台设备</h2>
+      <p>取消配对后，此浏览器将无法收发内容。再次连接需要新的配对码。</p>
+      <div class="row">
+        <button type="button" class="secondary" id="back">返回</button>
+        <button type="button" class="danger" id="unpair">取消配对</button>
+      </div>
+    </section>
+    <section id="onboarding" class="card" hidden>
+      <svg class="devices" viewBox="0 0 212 100" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="screen" x1=".3" y1="0" x2=".85" y2="1">
+            <stop stop-color="#9ad4ff"/><stop offset="1" stop-color="#4b74fa"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="106" cy="91" rx="98" ry="6" fill="#4a77d9" opacity=".08"/>
+        <path d="M60 73h17l3 16H57z" fill="#a8b8d3"/>
+        <rect x="47" y="88" width="43" height="4" rx="2" fill="#98a8c5"/>
+        <rect x="12" y="8" width="113" height="73" rx="8" fill="#d2dff0"/>
+        <rect x="12" y="6" width="113" height="68" rx="8" fill="#485670"/>
+        <rect x="16" y="10" width="105" height="60" rx="5" fill="url(#screen)"/>
+        <path d="M16 58Q51 23 121 55v10q0 5-5 5H21q-5 0-5-5Z" fill="#5677ed" opacity=".5"/>
+        <rect x="159" y="13" width="41" height="79" rx="9" fill="#394862"/>
+        <rect x="162" y="16" width="35" height="73" rx="7" fill="url(#screen)"/>
+        <path d="M175 20h9" stroke="#394862" stroke-linecap="round" stroke-width="3"/>
+        <g stroke="white" stroke-width="2.4" stroke-linecap="round">
+          <rect x="58" y="27" width="21" height="26" rx="4"/>
+          <path d="M64 36h9m-9 6h6"/>
+          <rect x="172" y="44" width="15" height="18" rx="3"/>
+          <path d="M176 51h7m-7 5h4"/>
+        </g>
+        <circle cx="142" cy="47" r="17" fill="#fff" stroke="#d6e3fa"/>
+        <path d="M134 43h16l-4-4m4 12h-16l4 4" stroke="#386af4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+      <h1>连接这台设备</h1>
+      <p>在 Mac 菜单栏打开 UniPaste，<br>选择「配对新设备」。</p>
+      <form id="pair" autocomplete="off">
+        <label for="code">8 位配对码<span>2 分钟内有效</span></label>
+        <input id="code" type="text" inputmode="numeric" pattern="[0-9]{8}" required placeholder="00000000" autocomplete="off" spellcheck="false" enterkeyhint="next">
+        <input id="name" type="text" placeholder="设备名称（选填）" aria-label="设备名称（选填）" maxlength="32" autocomplete="off" enterkeyhint="go">
+        <button class="primary" id="connect" type="submit">配对</button>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <h1>跨设备剪贴板</h1>
+      <button type="button" id="receive" class="primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        <span>复制到本机<small>接收最近 2 分钟内的最新内容</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <section id="fallback" class="card" hidden>
+        <h2>已接收</h2>
+        <p id="copyHint"></p>
+        <textarea id="incomingText" rows="3" readonly aria-label="已接收的文字" hidden></textarea>
+        <img id="incomingImage" alt="已接收的图片" hidden>
+        <div class="row">
+          <button type="button" id="dismiss" class="secondary">关闭</button>
+          <button type="button" id="copy" class="primary">复制</button>
+        </div>
+      </section>
+      <section class="card composer">
+        <div class="row">
+          <h2>发送到其他设备</h2>
+          <button type="button" id="clear" class="subtle" hidden>清空</button>
+        </div>
+        <textarea id="draft" rows="5" aria-label="要发送的文字" placeholder="输入文字，或在这里粘贴文字和图片" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        <figure id="preview" hidden>
+          <img id="outgoingImage" alt="待发送的图片">
+          <figcaption id="size"></figcaption>
+        </figure>
+        <div class="row controls">
+          <button type="button" id="paste" class="subtle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8m-8 4h5"/></svg>粘贴
+          </button>
+          <input type="file" id="picker" accept="image/*" hidden>
+          <button type="button" id="choose" class="subtle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5 19l5-5 3 3 4-5 4 5"/></svg>选图
+          </button>
+          <button type="button" id="send" class="primary" disabled>发送
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+        </div>
+      </section>
+    </section>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+      仅在你操作时读写剪贴板
+    </footer>
+  </main>
+</body>
+</html>
